@@ -1,0 +1,272 @@
+@font-face{font-family:"Bookk Myungjo";src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Bd.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"IbmPlexSans";src:url("https://cdn.jsdelivr.net/npm/@ibm/plex-sans-kr@1.1.0/fonts/complete/woff2/hinted/IBMPlexSansKR-ExtraLight.woff2") format("woff2"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/IBMPlexSansKR-ExtraLight.woff") format("woff");font-weight:200;font-display:swap}
+@font-face{font-family:"IbmPlexSans";src:url("https://cdn.jsdelivr.net/npm/@ibm/plex-sans-kr@1.1.0/fonts/complete/woff2/hinted/IBMPlexSansKR-Light.woff2") format("woff2"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/IBMPlexSansKR-Light.woff") format("woff");font-weight:300;font-display:swap}
+@font-face{font-family:"IbmPlexSans";src:url("https://cdn.jsdelivr.net/npm/@ibm/plex-sans-kr@1.1.0/fonts/complete/woff2/hinted/IBMPlexSansKR-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/IBMPlexSansKR-Regular.woff") format("woff");font-weight:normal;font-display:swap}
+@font-face{font-family:"IbmPlexSans";src:url("https://cdn.jsdelivr.net/npm/@ibm/plex-sans-kr@1.1.0/fonts/complete/woff2/hinted/IBMPlexSansKR-Text.woff2") format("woff2"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/IBMPlexSansKR-Text.woff") format("woff");font-weight:450;font-display:swap}
+@font-face{font-family:"IbmPlexSans";src:url("https://cdn.jsdelivr.net/npm/@ibm/plex-sans-kr@1.1.0/fonts/complete/woff2/hinted/IBMPlexSansKR-Medium.woff2") format("woff2"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/IBMPlexSansKR-Medium.woff") format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"IbmPlexSans";src:url("https://cdn.jsdelivr.net/npm/@ibm/plex-sans-kr@1.1.0/fonts/complete/woff2/hinted/IBMPlexSansKR-SemiBold.woff2") format("woff2"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/IBMPlexSansKR-SemiBold.woff") format("woff");font-weight:600;font-display:swap}
+
+:root{
+  /* 원색 */
+  --p-ink:#1b1b1e;--p-steel:#e0dfdd;--p-steel-up:#eae9e7;--p-ash:#5d5d5f;--p-blue:#2f4ece;--p-cream:#fffecf;
+  --p-night:#17181b;--p-night-up:#202125;--p-night-cover:#2b2c32;--p-moon:#e9e7e0;--p-mist:#a3a2a0;
+  /* 역할 */
+  --paper:var(--p-steel);--lift:var(--p-steel-up);--cover:var(--ink);--on-cover:var(--paper);--ink:var(--p-ink);--soft:var(--p-ash);--tadashi:var(--p-blue);--asagi:var(--p-cream);--flood:var(--ink);
+  --display:"Bookk Myungjo","Noto Serif KR",serif;--read:"IbmPlexSans",var(--ui);--ui:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --size:10.5pt;--weight:450;--leading:2.1;--measure:560px;--small:14px;--ease:cubic-bezier(.2,.85,.25,1);--move:.5s;--fade-in:.35s;--fade-out:.2s;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--safe-x:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  /* 서랍의 치수. script.js가 .probe로 읽어 간다 */
+  --bar:calc(52px + var(--safe-t));--tab:clamp(26px,3.7vh,36px);--min:13px;--lip:calc(clamp(108px,16vh,140px) + var(--safe-b));--start:calc(var(--bar) + var(--tab) + 5vh);
+  --step:max(var(--min),calc((100dvh - var(--lip) - var(--start) - 10px)/var(--n)));
+  --back:min(80vw,680px);--fore:min(92vw,800px);--open:min(100vw - 12px,1000px);
+  --peek:calc(56px + var(--safe-b));--top:calc(var(--bar) + var(--tab));
+  color-scheme:light;
+}
+.dark{--paper:var(--p-night);--lift:var(--p-night-up);--cover:var(--p-night-cover);--on-cover:var(--ink);--ink:var(--p-moon);--soft:var(--p-mist);--flood:#36373d;color-scheme:dark}
+@media(min-width:860px){:root{--size:11pt;--measure:616px}}
+@media(max-width:600px){:root{--back:84vw;--fore:94vw;--lip:calc(108px + var(--safe-b));--start:calc(var(--bar) + var(--tab) + 1vh);--small:13px}}
+/* 손가락으로 누르는 화면에서는 파일 사이를 벌리고, 넘치는 만큼 서랍을 밀어 본다 */
+@media(pointer:coarse){:root{--min:26px;--tab:36px}}
+.big{--size:21px;--weight:400;--leading:2.05;--measure:735px}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding:var(--top) 0 var(--lip);-webkit-text-size-adjust:100%;background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font:500 var(--small)/1.4 var(--ui);word-break:keep-all;overflow-wrap:break-word}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+::selection{background:var(--tadashi);color:var(--asagi)}
+
+.bar{position:fixed;inset:0 0 auto;z-index:100;height:var(--bar);padding:var(--safe-t) max(clamp(var(--s4),3vw,var(--s6)),var(--safe-x)) 0;background:var(--paper);display:flex;align-items:center;pointer-events:none}
+.bar>*{pointer-events:auto}
+.reading .bar{background:none}
+#back{min-height:44px;min-width:44px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-underline-offset:5px}
+#back span{color:var(--soft);margin-right:var(--s1)}
+#back:hover{text-decoration:underline}
+.opts{border:0;display:flex;gap:var(--s4);margin-left:auto;padding-left:var(--s4);flex:none}
+.opts legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.opts label{display:flex;gap:var(--s2);align-items:center;min-height:44px;cursor:pointer;color:var(--soft)}
+.opts label:is(:hover,:has(:checked)){color:var(--ink)}
+.opts input{appearance:none;width:16px;height:16px;border:1px solid var(--ink);border-radius:3px;cursor:pointer;display:grid;place-items:center}
+.opts input:checked::after{content:"";width:8px;height:8px;border-radius:1px;background:var(--ink)}
+.shape{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:var(--paper);stroke:var(--ink);stroke-width:1px}
+.shape path{vector-effect:non-scaling-stroke}
+.hj{font-size:max(.78em,11px);margin-left:.1em}
+.cross{font-weight:400}
+
+/* 넓은 화면의 여백에 쌓이는 문장들. 서류철 뒤에 깔리고, 글을 펼치면 걷힌다 */
+.flood{display:none}
+@media(min-width:1080px) and (min-height:740px){
+  .flood{--gap:calc(50% - 424px);display:block;position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none;color:var(--flood);font:700 clamp(20px,1.45vw,28px)/1 var(--ui);letter-spacing:-.05em;white-space:pre;transition:opacity .5s,transform .7s var(--ease)}
+  .flood span{position:absolute;right:calc(100% - var(--gap)*var(--r));animation:drift .75s cubic-bezier(.15,.8,.3,1) var(--at) both}
+  .flood::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--gap)*.11);background:var(--flood);transform-origin:left;animation:fill 2s ease-in 2.2s both}
+  .flood p{position:absolute;left:calc(50% + 403px);right:0;top:50%;text-align:center;letter-spacing:-.02em;color:var(--ink);animation:surface 1.2s ease 4.6s both}
+  .settled :is(span,p),.settled::before{animation:none}
+  .reading .flood{opacity:0;transform:translateX(-4%)}
+  .bar{background:none}
+  /* 왼쪽은 문장으로 덮이므로 읽던 곳은 오른쪽 보기 옵션 곁으로 */
+  html:not(.reading) .bar{justify-content:flex-end}html:not(.reading) .opts{margin-left:var(--s4)}
+}
+@keyframes drift{from{transform:translateX(calc((424px - 50vw)*var(--r) - 12px))}}
+@keyframes fill{from{transform:scaleX(0)}}
+@keyframes surface{from{opacity:0}}
+
+/* 서랍: 뒤에서 앞으로 올수록 넓어지는 파일 */
+.js .stage{position:relative;height:100dvh;min-height:calc(var(--lip) + var(--start) + 10px + var(--min)*var(--n));overflow:clip}
+.js .file{position:absolute;top:0;left:50%;z-index:calc(var(--i) + 1);width:calc(var(--back) + (var(--fore) - var(--back))*var(--i)/var(--n));
+  transform:translate(-50%,calc(var(--start) + var(--i)*var(--step) + var(--dy,0px) - var(--pull,0px)));transition:transform var(--move) var(--ease),width var(--move) var(--ease)}
+.js .panel{position:relative;height:calc(46dvh + 40px);background:var(--paper);border:1px solid var(--ink);border-bottom:0;border-radius:7px 7px 0 0;overflow:hidden;transition:height 0s var(--move),background-color var(--fade-in)}
+.tab{position:absolute;z-index:1;bottom:calc(100% - 1px);height:var(--tab);width:var(--w);left:var(--x);font:inherit;--w:24%}
+.js .tab{bottom:auto;top:calc(1px - var(--tab))}
+.tab button{position:relative;display:flex;justify-content:center;align-items:center;gap:10px;width:100%;height:100%;padding:2px 0 0;white-space:nowrap;letter-spacing:-.01em}
+/* 누를 수 있는 자리는 탭보다 넓게, 파일의 드러난 띠 전체로 */
+.js .file:not(.pinned){cursor:pointer}
+.file{-webkit-tap-highlight-color:transparent}
+/* 누른 표시는 네모 칸이 아니라 탭 모양 안에만 칠한다 */
+.js .file:not(.pinned):active .panel{background:var(--lift)}
+.file:not(.chapter):active .shape{fill:var(--lift);transition-duration:0s}
+/* 키보드 초점도 네모 테두리 대신 탭의 윤곽과 밑줄로 */
+.tab button:focus-visible{outline:0}
+.tab button:focus-visible>span:last-child{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.tab:has(button:focus-visible) .shape{stroke-width:2.5px}
+.chapter .tab{--x:4.5%;--w:27%}.wide .tab{--w:46%}
+/* 두 줄의 탭은 어깨가 서로 맞물린다 */
+.middle .tab{--x:38%}.right .tab{--x:56%}
+.chapter .shape{fill:var(--ink)}.chapter .tab button{color:var(--paper)}
+
+/* 뽑아 든 파일은 한 톤 밝아져 앞으로 나온다 */
+.shape{transition:fill var(--fade-in)}
+.js :is(.raised,.pinned) .panel{background:var(--lift)}
+.file:not(.chapter):is(.raised,.pinned) .shape{fill:var(--lift)}
+
+/* 살짝 뽑힌 파일에 비치는 글귀 */
+.peek{position:absolute;inset:0 0 auto;padding:var(--s4) clamp(var(--s4),4%,var(--s5));opacity:0;transition:opacity var(--fade-out)}
+.raised .peek{opacity:1;transition-duration:var(--fade-in)}
+.from{color:var(--soft);margin-top:var(--s3)}
+.quote{font:700 clamp(18px,2.2vw,27px)/1.62 var(--display);max-width:24em;text-wrap:balance}
+
+/* 맨 앞장이 곧 표지다. 장 탭과 같은 먹색으로 파일 묶음을 받친다 */
+.js .front{position:fixed;z-index:90;bottom:0;left:50%;width:min(var(--fore) + 6px,100vw - 10px);height:var(--lip);padding:clamp(var(--s5),4vh,36px) clamp(var(--s4),3.5%,28px) 0;background:var(--cover);border-radius:7px 7px 0 0;transform:translate(-50%,var(--dy,0px));transition:transform var(--move) var(--ease)}
+.front h1{font:700 clamp(28px,3.6vw,40px)/1.1 var(--display);letter-spacing:-.02em;white-space:nowrap}
+.js .front h1{color:var(--on-cover);transition:opacity var(--fade-in)}
+.reading .front h1{opacity:0;transition-duration:var(--fade-out)}
+.front .hj{font:400 max(.62em,12px)/1 "Noto Serif KR",serif;margin:0 .12em 0 .16em}
+
+/* 뽑아서 고정한 파일 */
+.js .pinned{width:var(--open)}
+.js .pinned .panel{height:100dvh;transition:height 0s,background-color var(--fade-in)}
+.js .tab{transition:left var(--move) var(--ease),width var(--move) var(--ease)}
+.js .pinned{--pw:clamp(140px,20%,196px);--mw:clamp(118px,15.5%,152px)}.js .pinned.wide{--pw:clamp(250px,34%,330px)}
+.js .pinned .tab{--x:3.5%;width:var(--pw)}
+
+/* 손가락으로 끌어올리는 동안은 파일이 손을 바로 따라온다 */
+.js .pulled{transition:none}
+
+/* 지나온 사물: 뽑아 둔 파일의 탭 옆, 종이 뒤에서 솟아 차례로 쌓인다. 자리가 모자라면 새 탭이 앞의 탭을 덮는다 */
+.trail{position:absolute;z-index:-1;top:calc(1px - var(--tab));left:calc(3.5% + var(--pw,0px) - var(--s4));right:2%;height:var(--tab)}
+.file:not(.pinned) .trail{pointer-events:none}
+.mark{position:absolute;top:0;height:100%;width:var(--mw,120px);left:calc(var(--k)*min(var(--mw,120px)*.8,(100% - var(--mw,120px))/var(--m)));
+  transform:translateY(calc(100% + 6px));visibility:hidden;transition:transform .32s cubic-bezier(.4,0,1,1),visibility 0s .32s}
+.mark.on{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.3,1.5,.5,1) calc(var(--k)*70ms),visibility 0s calc(var(--k)*70ms)}
+.mark button{position:relative;display:flex;justify-content:center;align-items:center;width:100%;height:100%;padding:2px 0 0;white-space:nowrap;letter-spacing:-.02em}
+.mark button:hover>span:last-child,.mark button:focus-visible>span:last-child{text-decoration:underline;text-underline-offset:3px}
+.mark button:focus-visible{outline:0}
+.mark:has(button:focus-visible) .shape{stroke-width:2.5px}
+.pinned .mark .shape{fill:var(--paper)!important}
+.js .page{position:absolute;top:0;left:50%;width:calc(var(--open) - 2px);height:calc(100dvh - var(--top) - var(--peek) + 2px);transform:translateX(-50%);overflow:hidden auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity var(--fade-out),visibility 0s var(--fade-out);outline:0;scrollbar-width:thin;scrollbar-color:var(--soft) transparent;
+  -webkit-mask:linear-gradient(transparent,#000 var(--s5),#000 calc(100% - var(--s7)),transparent);mask:linear-gradient(transparent,#000 var(--s5),#000 calc(100% - var(--s7)),transparent)}
+.js .pinned .page{opacity:1;visibility:visible;transition:opacity var(--fade-in) .15s}
+.pinned .peek{opacity:0}
+.js.reading{overflow:hidden}
+.thread{position:absolute;z-index:2;left:0;top:0;width:3px;height:100%;background:var(--tadashi);transform:scaleY(var(--read-to,0));transform-origin:top;display:none}
+.pinned .thread{display:block}
+
+article{padding:clamp(36px,7vh,84px) clamp(var(--s5),6vw,var(--s8)) var(--s8)}
+.opening{max-width:var(--measure);margin:0 auto clamp(40px,7vh,72px)}
+.opening p{font:700 clamp(34px,5vw,54px)/1.2 var(--display);letter-spacing:-.02em;text-wrap:balance}
+/* 장 번호는 제목과 같은 줄에서 한 걸음 물러난다 */
+.num{font:600 .42em/1 var(--ui);color:var(--soft);letter-spacing:0;margin-right:.35em;vertical-align:.18em}
+.opening p>span:not(.cross,.num){display:inline-block}
+.opening .cross{font:400 .7em/1 var(--ui)}
+.text,.turn{max-width:var(--measure);margin-inline:auto}
+.text{font:var(--weight) var(--size)/var(--leading) var(--read);
+  text-align:justify;line-break:strict;text-wrap:pretty;
+  text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+:root:not(.big) .text{letter-spacing:.01em}
+/* 좁은 단은 음절 사이에서도 줄을 바꿔 낱말 간격이 과하게 벌어지지 않게 한다. */
+.text,.voice{container-type:inline-size}
+@container (width < 30em){.text p:not(.msg){word-break:normal}}
+/* 큰 글씨에 좁은 단이면 양끝 맞춤을 풀어 낱말 사이가 벌어지지 않게 한다. */
+@container (width < 18em){.text p:not(.msg){text-align:start;word-break:keep-all}}
+/* 문단 첫 줄은 한 칸 들여쓴다. 문자 메시지는 빼고 */
+.text p:not(.msg){text-indent:1em}
+.text p+p{margin-top:1.15em}
+/* 지문과 대사 사이만 한 줄 비우고, 연속된 대사는 줄만 바꾼다. */
+.text .speech+p,.text p+.speech{margin-top:1lh}
+.text .speech+.speech{margin-top:0}
+/* 줄임표 두 개가 한 줄로 이어지게 */
+.el{font-family:var(--ui);letter-spacing:-.02em}
+.msg{font:500 1em/1.7 var(--read);width:fit-content;max-width:82%;text-align:left}
+/* 낫표의 빈 반 칸만큼 당겨 글줄의 왼쪽을 맞춘다 */
+/* 보낸 사람의 색. 옅은 색도 종이에 묻히지 않게 먹선을 두른다 */
+.msg{position:relative}.msg::before{content:"";position:absolute;top:0;bottom:0;width:7px;border:1px solid var(--ink)}
+.msg.a{text-indent:-.5em;padding-left:calc(var(--s4) + 7px)}.msg.a::before{left:0;background:var(--asagi)}
+.msg.t{margin-left:auto!important;text-align:right;padding-right:calc(var(--s4) + 7px)}.msg.t::before{right:0;background:var(--tadashi)}
+/* 사물 파일로 들어오면 그 대목만 남기고 둘레의 글이 잠깐 흐려졌다 돌아온다 */
+.text:has(.found) p:not(.found){animation:recede 2.4s ease-out}
+@keyframes recede{0%,45%{opacity:.28}}
+.turn{margin-top:var(--s8);display:flex;justify-content:space-between;align-items:baseline;gap:var(--s5);border-top:1px solid var(--ink);padding-top:var(--s5)}
+.turn :is(button,a){min-height:44px;text-decoration:none;text-underline-offset:6px}
+.turn button{color:var(--soft)}
+.turn a{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;column-gap:var(--s3)}
+.turn small{font-size:inherit;color:var(--soft)}
+.turn strong{font:700 clamp(22px,3vw,28px)/1.3 var(--display)}
+.turn strong span{font:700 .62em/1 var(--ui);margin-right:.3em;vertical-align:.12em}
+.turn button:hover,.turn a:hover strong{text-decoration:underline;text-decoration-thickness:1px;color:var(--ink)}
+
+.voice h3{display:flex;align-items:center;gap:.8em;font:600 1em/1.5 var(--read);margin-bottom:1.8em}
+.voice h3::before{content:"";width:2.6em;height:8px;border:1px solid var(--ink);background:var(--tadashi)}
+.voice+.voice p{text-align-last:right}
+.voice+.voice h3{justify-content:flex-end}
+.voice+.voice h3::before{order:1;background:var(--asagi)}
+@media(min-width:860px){
+  .duet>*{max-width:none}
+  .duet .text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(44px,5vw,72px)}
+  /* 두 기도를 같은 높이로 맞추되 글이 짧은 쪽의 여백은 문단 사이에 나눈다. */
+  .voice{display:flex;flex-direction:column}
+  .voice p:not(:last-child){margin-bottom:auto}
+}
+@media(max-width:859px){.voice+.voice{margin-top:3em;padding-top:2.5em;border-top:1px solid var(--soft)}}
+@media(max-width:600px){
+  .tab{--w:33%}.chapter .tab{--x:3%;--w:39%}.wide .tab{--w:68%}.wide .tab button{font-size:12px}
+  .middle .tab{--x:34%}.right .tab{--x:59.5%}
+  .tab button{letter-spacing:-.03em;gap:6px}
+  /* 겹쳐 쌓인 탭은 이름 첫 글자가 드러나게 */
+  .js .pinned{--pw:38%;--mw:112px}.js .pinned.wide{--pw:60%;--mw:92px}.mark button{justify-content:flex-start;padding-left:18px}
+  .mark.on:has(+.mark.on) button>span{width:1em;overflow:hidden;letter-spacing:.2em}
+}
+/* 아주 좁은 화면에서는 글자를 한 단계 줄인다 */
+@media(max-width:350px){
+  .chapter:not(.wide) .tab{--w:44%}
+  .tab button,.mark button{font-size:12px}.wide .tab{--w:74%}.wide .tab button{font-size:11px}
+}
+/* 눕힌 휴대폰에서는 표지를 제목 높이만 남긴다 */
+@media(max-height:480px){:root{--lip:calc(72px + var(--safe-b));--start:calc(var(--bar) + var(--tab) + 4px);--peek:calc(40px + var(--safe-b))}.js .front{padding-top:var(--s4)}}
+
+/* 카세트. 접으면 표시줄에 꽂힌 작은 테이프가 되고, 펼치면 그 아래로 내려온다.
+   두 릴에 감긴 테이프 위에 영상이 한 장 얹힌다 */
+.deck{--shell:var(--p-ink);--etch:#e0dfdd;--film:#3b3b40;--groove:#55555b;--well:#111113;--rim:var(--p-ink);--mini:.235;
+  position:relative;flex:none;width:calc(296px*var(--mini));height:44px;margin-left:var(--s4)}
+.dark .deck{--shell:var(--p-night-cover);--etch:var(--p-moon);--film:#44454c;--groove:#5f6068;--well:var(--p-night);--rim:#4b4c54}
+.fold{position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:flex-end;white-space:nowrap;border-radius:4px}
+.fold span{opacity:0;color:var(--soft);transition:opacity var(--fade-out)}
+.deck.out .fold{left:auto}
+.deck.out .fold span{opacity:1;transition:opacity var(--fade-in) .2s}
+.fold:hover span{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.tape{position:absolute;top:0;right:0;width:296px;height:186px;color:var(--etch);transform-origin:100% 0;transform:scale(var(--mini));transition:transform var(--move) var(--ease)}
+.deck.out .tape{transform:translateY(calc(var(--tab) + 56px))}
+.shell{position:absolute;inset:0;width:100%;height:100%}
+.shell .body{fill:var(--shell);stroke:var(--rim)}.shell .well{fill:var(--well)}
+.shell .film{fill:var(--film)}.shell .core{fill:var(--shell);stroke:var(--etch)}
+.shell :is(.groove,.seam,.line){fill:none;vector-effect:non-scaling-stroke}
+.shell .groove{stroke:var(--groove);stroke-width:.6}.shell .line{stroke:var(--etch)}
+.shell .seam{stroke:var(--etch);opacity:.28}
+/* 곡이 흐른 만큼 왼쪽 릴의 테이프가 오른쪽으로 옮겨 감긴다 */
+.wound{transform:scale(var(--left,1));transition:transform 1s linear}.wound.takeup{transform:scale(var(--right,.5))}
+.hub{animation:reel 6s linear infinite paused}.playing .hub{animation-play-state:running}
+@keyframes reel{to{transform:rotate(-360deg)}}
+.song{position:absolute;inset:0 14px auto;height:42px;display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
+.song span{font:700 17px/1 var(--display);letter-spacing:.04em}
+.song small{font:500 12px/1 var(--ui);opacity:.72}
+.screen{position:absolute;left:68px;top:48px;width:160px;height:90px;overflow:hidden;border-radius:2px;background:#000;box-shadow:0 0 0 1px var(--well)}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 유튜브 화면은 제 크기로 그린 뒤 반으로 줄여 창에 맞춘다 */
+.screen iframe{position:absolute;top:0;left:0;width:320px;height:180px;border:0;transform:scale(.5);transform-origin:0 0}
+.screen a{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:12px;background:var(--shell);text-underline-offset:4px}
+.screen a[hidden]{display:none}
+/* 정사각 표지만 나오는 영상은 양옆의 검은 띠를 잘라 낸다 */
+.screen.square{left:103px;width:90px}.screen.square iframe{left:-35px}
+.keys{position:absolute;left:46px;top:153px;width:204px;height:32px;display:flex;align-items:center;gap:var(--s1)}
+.play{position:relative;display:grid;place-items:center;width:32px;height:32px;flex:none}
+.play::after{content:"";position:absolute;inset:-6px}
+.play svg{width:12px;height:12px;fill:currentColor}
+.play:disabled{opacity:.4}
+.play .stop,.playing .play .go{display:none}.playing .play .stop{display:inline}
+.time{font:500 12px/1 var(--ui);font-variant-numeric:tabular-nums;opacity:.72}
+.tape :focus-visible{outline-color:var(--etch);outline-offset:-2px}
+.volume{appearance:none;width:72px;height:24px;margin:0 var(--s2) 0 auto;background:linear-gradient(var(--etch),var(--etch)) 0/calc(var(--v,50)*1%) 1px no-repeat,linear-gradient(var(--groove),var(--groove)) center/100% 1px no-repeat;cursor:pointer}
+.volume::-webkit-slider-thumb{appearance:none;width:8px;height:8px;border-radius:50%;background:var(--etch)}
+.volume::-moz-range-thumb{width:8px;height:8px;border:0;border-radius:50%;background:var(--etch)}
+/* 휴대폰의 음량은 기기 단추로만 바뀐다 */
+@media(pointer:coarse){.volume{display:none}}
+@media(max-width:600px){.deck{--mini:.2;margin-left:var(--s3)}.opts{gap:var(--s3)}}
+
+/* 스크립트 없이도, 인쇄할 때도 글은 차례로 읽힌다 */
+.probe{position:absolute;visibility:hidden;width:var(--peek);height:var(--tab);left:0;top:0}
+html:not(.js) :is(.item,.right,.middle,.peek,.bar){display:none}
+html:not(.js) .tab{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{.js.reading{overflow:visible}.flood,.bar,.trail,.tab,.peek,.middle,.right,.turn{display:none!important}
+  .js .stage,.js .file,.js .panel,.js .page{position:static;height:auto;width:auto;min-height:0;transform:none;overflow:visible;opacity:1;visibility:visible;border:0}
+  article[hidden]{display:block!important;content-visibility:visible!important}.js .front{position:static;transform:none;width:auto;height:auto;background:none}.js .front h1{color:inherit}}
